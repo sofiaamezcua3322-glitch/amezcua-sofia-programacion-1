@@ -103,3 +103,74 @@ def pedir_si_no (mensaje):
         elif respuesta in ["no", "n"]:
             return False
         print ("Respuesta no válida. Escirbe 'Si' o 'No'.")
+
+#Se definen las reglas que Jungkook dira al inicio del juego
+#Por lo que estoy entendiendo, las frases se realizan despues y no al inicio, y se juntan con las variables
+def mostrar_reglas(opciones, matriz, vidas, meta, puntos_por_victoria):
+    """Jungkook explica las reglas, la forma de ganar y la forma de perder."""
+    jungkook_dice("¡Ok! Estas son las reglas:")
+    print(f"- Comienzas con {vidas} vidas y 0 puntos.")
+    print(f"- Para GANAR debes llegar a {meta} puntos.")
+    print(f"- Si tus vidas llegan a 0, PIERDES la partida.")
+    print(f"- Cada victoria te suma {puntos_por_victoria} puntos, cada derrota te resta 1 vida.")
+    print(f"- Si hay empate, no pasa nada y repetimos el turno.")
+    print("\nJUGADAS:")
+    for i in range(len(opciones)):
+        print(f"  {i + 1}. {opciones[i]}")
+    print(" 0. Salir de la partida")
+    #Recorrido de la matriz con ciclos anidados
+    print("\nTABLA DE RESULTADOS (fila = tú, columna = Jungkook):")
+    encabezado = " " * 10
+    for nombre in opciones:
+        encabezado += f"{nombre:<9}"
+    print(encabezado)
+    for i in range(len(matriz)):
+        fila = f"{opciones[i]:<10}"
+        for j in range(len(matriz[i])):
+            if matriz[i][j] == 1:
+                simbolo = "Ganas"
+            elif matriz[i][j] == -1:
+                simbolo = "Pierdes"
+            else:
+                simbolo = "Empate"
+            fila += f"{simbolo:<9}"
+        print(fila)
+    print("=" * 50)
+
+#Definimos numeros limites y mensajes para cada vez que el usuario inserte un "dato erroneo"
+def pedir_numero(mensaje, minimo, maximo):
+    """
+    Pide un número entero al usuario hasta que sea válido.
+    Maneja texto vacío, letras y números fuera de rango.
+    Regresa el número como entero.
+    """
+    while True:
+        texto = input(mensaje).strip()
+        if texto == "":
+            print("No escribiste nada. Intenta de nuevo.")
+            continue
+        if not texto.isdigit():
+            print("Solo se permiten números")
+            continue
+        numero = int(texto)
+        if numero < minimo or numero > maximo:
+            print(f"Opción inexistente. Eloge un número entre {minimo} y {maximo}.")
+            continue
+        return numero
+
+def elegir_jungkook(opciones):
+    """Regresa el índice de la jugada que elige Jungkook al azar."""
+    return random.randrange(len(opciones))
+
+def obtener_resultado (matriz, jugada_jugador, jugada_jungkook):
+    """
+    Consulta la matriz de reglas.
+    Regresa 1 si gana el jugador, -1 si pierde y 0 si empatan.
+    """
+    return matriz [jugada_jugador][jugada_jungkook]
+
+def calcular_efectividad(victorias, turnos):
+    """Regresa el porcentaje de turnos ganados (O si aún no hay turnos)."""
+    if turnos == 0:
+        return 0.0
+    return victorias / turnos * 100
