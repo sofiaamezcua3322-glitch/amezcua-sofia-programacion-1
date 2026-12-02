@@ -1,9 +1,26 @@
 #Nombre del juego: Piedra, Papel o Tijera con Jungkook
-#Alumna:Sofia Amezcua Rosales
+#Alumna: Sofia Amezcua Rosales
 #Fecha de inicio: 25/11/2026
 print ("---- Juego de Piedra, Papel o Tijera con Jungkook ----")
 
-#Primero se importan las librerias (En este caso la libreria "random" y "time" que ya vienen incluidas en el mismo)
+"""Descripción:
+    Juegas contra Jungkook, el personaje que representa a la computadora.
+    Empiezas con 3 vidas y 0 puntos. Cada victoria suma 10 puntos y cada derrota resta 1 vida. Ganas al llegar a 30 puntos y pierdes si tus
+    vidas llegan a 0."""
+
+"""Librerías estándar usadas:
+    - random:  Jungkook elige su jugada y sus frases al azar.
+    - time:    Pausas cortas (time.sleep) para dar suspenso a cada ronda.
+    - os:      Realiza la ruta de la carpeta "imagenes" junto a este archivo y revisa que cada imagen exista antes de mostrarla.
+    - tkinter: Abre una ventanita temporal para mostrar imágenes (PNG o GIF)."""
+
+"""Imágenes (carpeta "imagenes", al lado de este archivo):
+    jungkook_bienvenida.png, jungkook_gana.png, jungkook_pierde.png,
+    jungkook_empate.png, piedra.png, papel.png, tijera.png,
+    final_victoria.png, final_derrota.png
+    Si falta alguna imagen, el juego sigue funcionando sin mostrarla."""
+
+#Primero se importan las librerias (En este caso la librerias que ya vienen incluidas en el mismo Python)
 
 import os                   #Arma la ruta de la carpeta "imagenes" junto a este archivo y revisa que cada imagen exista antes de mostrarla.
 import random               #Jungkook elige su jugada y sus frases al azar.
@@ -82,7 +99,7 @@ def mostrar_imagen (carpeta, nombre_archivo, segundos=2):
         etiqueta.image = imagen  #Evita que Python borre la imagen
         etiqueta.pack()
 
-        ventana.after(int(segundos * 10000), ventana.destroy)
+        ventana.after(int(segundos * 1000), ventana.destroy)
         ventana.mainloop()
         return True
     except tk.TclError:
@@ -280,3 +297,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+#Fecha de termino: 01/12/2026
+#Yeeey, acabe el proyecto :]
